@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="FatherLeader Foundation — Keeping Haitian children in school by providing direct financial assistance to families in temporary hardship." />
 <meta property="og:title" content="FatherLeader Foundation — Every Child Deserves to Be in Class Tomorrow" />
-<meta property="og:description" content="$70 keeps one Haitian child in school. We verify the need and pay the school directly." />
+<meta property="og:description" content="FatherLeader Foundation covers the remaining school balance keeping a Haitian child out of class. We verify the need and pay the school directly — child back in class within 7 days." />
 <title>FatherLeader Foundation</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1110,6 +1110,36 @@ footer {
   .amount-buttons { grid-template-columns: repeat(2, 1fr); }
   .footer-top { grid-template-columns: 1fr; }
 }
+
+/* LANGUAGE TOGGLE */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.lang-btn {
+  background: transparent;
+  border: 1px solid rgba(245,240,230,.2);
+  color: rgba(245,240,230,.6);
+  padding: .3rem .6rem;
+  border-radius: 4px;
+  font-size: .7rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: all .2s;
+  letter-spacing: .05em;
+}
+.lang-btn:hover, .lang-btn.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+}
+[data-lang] { display: none; }
+[data-lang].active { display: block; }
+span[data-lang] { display: none; }
+span[data-lang].active { display: inline; }
+
 </style>
 <script async src="https://widgets.givebutter.com/latest.umd.cjs?acct=45PyRdOowBxiJgPE&p=other"></script>
 </head>
@@ -1129,6 +1159,12 @@ footer {
     <li><a href="#founder">Founder</a></li>
     <li><a href="#donate" class="nav-cta">Donate Now</a></li>
   </ul>
+
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en')" id="btn-en">🇺🇸 EN</button>
+        <button class="lang-btn" onclick="setLang('fr')" id="btn-fr">🇫🇷 FR</button>
+        <button class="lang-btn" onclick="setLang('ht')" id="btn-ht">🇭🇹 HT</button>
+      </div>
 </nav>
 
 <!-- ── HERO ── -->
@@ -1139,12 +1175,20 @@ footer {
   <div class="hero-inner">
     <div class="hero-eyebrow">Port-au-Prince, Haiti · Pilot Program 2025</div>
 
-    <h1>Every Child Deserves to Be in Class <em>Tomorrow.</em></h1>
+    <h1>
+  <span data-lang="en" class="active">Every Child Deserves to Be in Class <em>Tomorrow.</em></span>
+  <span data-lang="fr">Chaque Enfant Mérite d'être en Classe <em>Demain.</em></span>
+  <span data-lang="ht">Chak Timoun Merite Nan Klas <em>Demen.</em></span>
+</h1>
 
-    <p class="hero-sub">No child in Haiti should lose their education because their family had a hard month. We verify the need, pay the school directly, and get children back in class — within 7 days.</p>
+    <p class="hero-sub">
+  <span data-lang="en" class="active">No child in Haiti should lose their education because their family had a hard month. We verify the need, pay the school directly, and get children back in class — within 7 days.</span>
+  <span data-lang="fr">Aucun enfant en Haïti ne devrait perdre son éducation parce que sa famille a traversé un mois difficile. Nous vérifions le besoin, payons l'école directement et remettons les enfants en classe — en 7 jours.</span>
+  <span data-lang="ht">Pa gen okenn timoun an Ayiti ki ta dwe pèdi edikasyon yo paske fanmi yo te gen yon mwa difisil. Nou verifye bezwen an, peye lekòl la dirèkteman, epi remèt timoun yo nan klas — nan 7 jou.</span>
+</p>
 
     <div class="hero-actions">
-      <a href="#donate" class="btn-primary">❤ Keep a Child in School</a>
+      <a href="#donate" class="btn-primary"><span data-lang="en" class="active">❤ Keep a Child in School</span><span data-lang="fr">❤ Gardez un Enfant à l'École</span><span data-lang="ht">❤ Kenbe yon Timoun nan Lekòl</span></a>
       <a href="#story" class="btn-ghost">Our Story →</a>
     </div>
 
@@ -1191,7 +1235,7 @@ footer {
     </div>
     <div style="text-align:center; margin-top:2.5rem;">
       <a class="btn-primary" href="https://www.gofundme.com/f/keep-a-haitian-child-in-school-fatherleader-foundation">
-        Sponsor a Child: $70 = 1 Full School Year
+        Sponsor a Child: $70 Covers the Balance Keeping Them Home
       </a>
     </div>
   </div>
@@ -1211,11 +1255,19 @@ footer {
 
       <div class="story-body reveal delay-2">
         <div class="eyebrow">The Founding Story</div>
-        <h2 style="margin-bottom:1.5rem">Born From a Father's <em>Worst Morning.</em></h2>
+        <h2 style="margin-bottom:1.5rem">
+  <span data-lang="en" class="active">Born From a Father's <em>Worst Morning.</em></span>
+  <span data-lang="fr">Né du <em>Pire Matin</em> d'un Père.</span>
+  <span data-lang="ht">Fèt nan <em>Pi Move Maten</em> yon Papa.</span>
+</h2>
 
-        <p>There was a moment I will never forget. My son Akim was ready for school — backpack on, uniform pressed. And I had to tell him he couldn't go because I had fallen behind on his school balance and the school could no longer let him attend.</p>
+        <p>
+  <span data-lang="en" class="active">There was a moment I will never forget. My son Akim was ready for school — backpack on, uniform pressed. And I had to tell him he couldn't go because I had fallen behind on his school balance and the school could no longer let him attend.</span>
+  <span data-lang="fr">Il y a eu un moment que je n'oublierai jamais. Mon fils Akim était prêt pour l'école — sac au dos, uniforme repassé. Et j'ai dû lui dire qu'il ne pouvait pas y aller parce que j'avais pris du retard sur son solde scolaire et que l'école ne pouvait plus le laisser assister.</span>
+  <span data-lang="ht">Te gen yon moman mwen pap janm bliye. Pitit gason mwen Akim te pare pou lekòl — sak do sou li, inifòm pase. Epi mwen te oblije di li li pa ka ale paske mwen te pran reta sou balans lekòl li a epi lekòl la pa t ka kite li asiste ankò.</span>
+</p>
 
-        <div class="pull-quote">"As a father, that broke something in me. Not because I wasn't trying. I was. But life had gotten tight, and suddenly my son's education was at the mercy of a number on a ledger."</div>
+        <div class="pull-quote">"As a father, that broke something in me. Not because I wasn't trying. I was. I had paid most of the school year. But a remaining balance — just a few thousand gourdes — was enough for the school to send my son home. His education was at the mercy of a number on a ledger."</div>
 
         <p>I spent days working to fix it. And eventually, I did. Akim went back to school. But I couldn't stop thinking about the fathers who couldn't fix it. The children still sitting at home, ready to learn, with nowhere to go.</p>
 
@@ -1232,7 +1284,11 @@ footer {
   <div class="wrap">
     <div class="how-header reveal">
       <div class="eyebrow" style="justify-content:center">The Process</div>
-      <h2>Simple, Fast, <em>Verified.</em></h2>
+      <h2>
+  <span data-lang="en" class="active">Simple, Fast, <em>Verified.</em></span>
+  <span data-lang="fr">Simple, Rapide, <em>Vérifié.</em></span>
+  <span data-lang="ht">Senp, Rapid, <em>Verifye.</em></span>
+</h2>
       <p>From application to a child back in class — in 7 business days or fewer.</p>
     </div>
 
@@ -1303,7 +1359,11 @@ footer {
 
       <div class="impact-body reveal delay-2">
         <div class="eyebrow">Why It Matters</div>
-        <h2>Haiti Has the Lowest School Completion Rate in the <em>Western Hemisphere.</em></h2>
+        <h2>
+  <span data-lang="en" class="active">Haiti Has the Lowest School Completion Rate in the <em>Western Hemisphere.</em></span>
+  <span data-lang="fr">Haïti a le Taux d'Achèvement Scolaire le Plus Bas de <em>l'Hémisphère Occidental.</em></span>
+  <span data-lang="ht">Ayiti Gen Pi Ba Taux Konpleteman Lekòl nan <em>Emisphè Lwès la.</em></span>
+</h2>
         <p>80% of Haitian children attend private schools. When families fall behind on fees — even by a few thousand gourdes — children are sent home. Days become weeks. Weeks become months. Some never return.</p>
         <p>FatherLeader Foundation targets the specific, solvable gap between temporary family hardship and permanent educational exclusion.</p>
 
@@ -1358,7 +1418,11 @@ footer {
 <section id="donate" class="section" style="background:var(--cream)">
   <div class="wrap">
     <div style="margin-bottom:3.5rem" class="reveal">
-      <div class="eyebrow">Make a Difference Today</div>
+      <div class="eyebrow">
+  <span data-lang="en" class="active">Make a Difference Today</span>
+  <span data-lang="fr">Faites une Différence Aujourd'hui</span>
+  <span data-lang="ht">Fè yon Diferans Jodi a</span>
+</div>
       <h2>Choose Your <em>Impact.</em></h2>
     </div>
 
@@ -1375,7 +1439,7 @@ footer {
           <div class="tier-amount">$70</div>
           <div class="tier-desc">
             <div class="tier-title">Full Access Grant</div>
-            <div class="tier-sub">Covers enrollment fees, tuition balance, and meals. Keeps one child in school for a semester.</div>
+            <div class="tier-sub">Covers the remaining school balance keeping one child out of class. We pay the school directly — child back in class within 7 days.</div>
           </div>
           <span class="tier-badge">Most Impact</span>
         </div>
@@ -1383,7 +1447,7 @@ footer {
           <div class="tier-amount">$140</div>
           <div class="tier-desc">
             <div class="tier-title">Two Children</div>
-            <div class="tier-sub">Your gift sends two children back to class and keeps them there for the semester.</div>
+            <div class="tier-sub">Covers the remaining balance for two children. Both back in class within 7 days of verification.</div>
           </div>
         </div>
         <div class="tier">
@@ -1518,8 +1582,12 @@ footer {
 <section id="cta">
   <div class="wrap">
     <div class="eyebrow">Join the Movement</div>
-    <h2>One Gift. One Child. Back in <em>Class.</em></h2>
-    <p>$70 is all it takes. We verify the need, pay the school, and report the outcome directly to you.</p>
+    <h2>
+  <span data-lang="en" class="active">One Gift. One Child. Back in <em>Class.</em></span>
+  <span data-lang="fr">Un Don. Un Enfant. De Retour en <em>Classe.</em></span>
+  <span data-lang="ht">Yon Kado. Yon Timoun. Retounen nan <em>Klas.</em></span>
+</h2>
+    <p>Most Haitian families have already paid most of the school year. One remaining balance is all that stands between their child and the classroom. $70 covers that balance. We verify the need, pay the school directly, and report the outcome to you.</p>
     <div class="cta-actions">
       <button class="btn-white" onclick="handleDonate()">❤ Donate $70 Now</button>
       <a href="mailto:pete@fatherleaderfoundation.org?subject=Partnership Inquiry" class="btn-outline-white">Partner With Us →</a>
@@ -1565,7 +1633,11 @@ footer {
 
     <div class="footer-bottom">
       <span>© 2026 FatherLeader Foundation · Port-au-Prince, Haiti</span>
-      <span style="color:var(--teallt)">Every Child Deserves to Be in Class Tomorrow.</span>
+      <span style="color:var(--teallt)">
+  <span data-lang="en" class="active">Every Child Deserves to Be in Class Tomorrow.</span>
+  <span data-lang="fr">Chaque Enfant Mérite d'être en Classe Demain.</span>
+  <span data-lang="ht">Chak Timoun Merite Nan Klas Demen.</span>
+</span>
     </div>
   </div>
 </footer>
@@ -1604,5 +1676,31 @@ function handleDonate() {
   window.open(paypalUrl, '_blank');
 }
 </script>
+
+<script>
+function setLang(lang) {
+  // Update buttons
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + lang).classList.add('active');
+  
+  // Update all lang elements
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.classList.remove('active');
+    if (el.getAttribute('data-lang') === lang) {
+      el.classList.add('active');
+    }
+  });
+  
+  // Store preference
+  localStorage.setItem('lang', lang);
+}
+
+// Init on load
+document.addEventListener('DOMContentLoaded', function() {
+  const saved = localStorage.getItem('lang') || 'en';
+  setLang(saved);
+});
+</script>
+
 </body>
 </html>
